@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useWorkspace } from '../context/WorkspaceContext'
 import ActionCard from './ActionCard'
+import { Upload, Code } from 'lucide-react'
 
 function DashboardContent() {
   const { currentWorkspace, setPreviewUrl, setPreviewData } = useWorkspace()
@@ -78,7 +79,7 @@ function DashboardContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       {/* 隐藏的文件输入 */}
       <input
         ref={fileInputRef}
@@ -89,11 +90,11 @@ function DashboardContent() {
       />
 
       {/* 顶部栏 */}
-      <header className="bg-white border-b border-gray-200 px-8 py-4">
+      <header className="bg-card border-b border-border px-8 py-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold text-gray-900">My Dashboard</h1>
+          <h1 className="text-xl font-semibold text-foreground">My Dashboard</h1>
           <div className="flex items-center gap-4">
-            <select className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white text-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            <select className="text-sm border border-input rounded-md px-3 py-2 bg-background text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring">
               <option>Recently modified</option>
               <option>By me</option>
               <option>By everyone</option>
@@ -106,10 +107,10 @@ function DashboardContent() {
       <div className="px-8 py-6">
         {/* 欢迎区域 */}
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-foreground mb-2">
             Hi {userName} 👋
           </h2>
-          <p className="text-gray-500">
+          <p className="text-muted-foreground">
             Get started by creating, uploading or opening an animation
           </p>
         </div>
@@ -122,7 +123,7 @@ function DashboardContent() {
         </div>
 
         {/* 横幅区域 */}
-        <div className="bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl p-6 mb-8 text-white">
+        <div className="bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-6 mb-8 text-white">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold mb-2">Bring all your assets together</h3>
@@ -130,27 +131,25 @@ function DashboardContent() {
                 Centralize your animations, icons, and illustrations in one place
               </p>
             </div>
-            <button className="bg-white text-cyan-600 px-5 py-2.5 rounded-lg font-medium hover:bg-white/90 transition-colors">
+            <button className="bg-white text-primary px-5 py-2.5 rounded-lg font-medium hover:bg-white/90 transition-colors">
               Talk to an Expert
             </button>
           </div>
         </div>
 
         {/* 上传区域 */}
-        <div className="bg-white rounded-xl border-2 border-dashed border-gray-200 p-8 mb-8">
+        <div className="bg-card rounded-xl border-2 border-dashed border-border p-8 mb-8">
           <div className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
-              <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-              </svg>
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-muted flex items-center justify-center">
+              <Upload className="w-8 h-8 text-muted-foreground" />
             </div>
-            <h3 className="text-gray-700 font-medium mb-2">Upload your assets</h3>
-            <p className="text-gray-500 text-sm mb-4">
+            <h3 className="text-foreground font-medium mb-2">Upload your assets</h3>
+            <p className="text-muted-foreground text-sm mb-4">
               Drag and drop or click to upload your Lottie files
             </p>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="text-cyan-600 hover:text-cyan-700 font-medium text-sm"
+              className="text-primary hover:text-primary/80 font-medium text-sm"
             >
               Browse files
             </button>
@@ -159,22 +158,22 @@ function DashboardContent() {
 
         {/* 工具链接区 */}
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-lg font-semibold text-gray-900">Tools</h3>
-          <a href="#" className="text-cyan-600 hover:text-cyan-700 text-sm font-medium">
+          <h3 className="text-lg font-semibold text-foreground">Tools</h3>
+          <a href="#" className="text-primary hover:text-primary/80 text-sm font-medium">
             View all tools →
           </a>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           {/* Adobe After Effects 卡片 */}
-          <div className="bg-white rounded-xl p-5 border border-gray-100 hover:border-gray-200 transition-colors">
+          <div className="bg-card rounded-xl p-5 border border-border hover:border-input transition-colors">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center shrink-0">
                 <span className="text-2xl"> Ae</span>
               </div>
               <div>
-                <h4 className="font-medium text-gray-900 mb-1">Adobe After Effects</h4>
-                <p className="text-sm text-gray-500">
+                <h4 className="font-medium text-foreground mb-1">Adobe After Effects</h4>
+                <p className="text-sm text-muted-foreground">
                   Export Lottie animations directly from After Effects with our plugin
                 </p>
               </div>
@@ -182,16 +181,14 @@ function DashboardContent() {
           </div>
 
           {/* Developer Portal 卡片 */}
-          <div className="bg-white rounded-xl p-5 border border-gray-100 hover:border-gray-200 transition-colors">
+          <div className="bg-card rounded-xl p-5 border border-border hover:border-input transition-colors">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-lg bg-cyan-100 flex items-center justify-center shrink-0">
-                <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
+              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <Code className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <h4 className="font-medium text-gray-900 mb-1">Developer Portal</h4>
-                <p className="text-sm text-gray-500">
+                <h4 className="font-medium text-foreground mb-1">Developer Portal</h4>
+                <p className="text-sm text-muted-foreground">
                   Integrate Lottie animations into your apps and websites
                 </p>
               </div>
